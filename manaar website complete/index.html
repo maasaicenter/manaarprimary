@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Manaar Primary & Junior Secondary School — an orphan school sponsored by DirectAid. Hope, care and quality education for vulnerable children." />
+    <title>Manaar Primary & Junior Secondary School</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@600;700&family=Inter:wght@300;400;600&family=Great+Vibes&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --muted: #6b7280;
+            --accent: #146c94;
+            --accent-2: #0b556e;
+            --glass: rgba(255,255,255,0.6);
+            --radius: 14px;
+            --shadow: 0 6px 20px rgba(15,23,42,0.08);
+            
+            --warm-green: #2E8B57;
+            --golden-orange: #FF8C00;
+            --soft-blue: #4682B4;
+            --cream: #FFF8DC;
+            --light-gray: #F5F5F5;
+            --warm-red: #DC143C;
+            
+            --max-width: 1200px;
+            --nav-height: clamp(60px, 8vw, 70px);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+            background: linear-gradient(180deg, var(--cream), #fff 40%);
+            color: #222;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.45;
+            scroll-behavior: smooth;
+            font-size: clamp(14px, 2vw, 16px);
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 clamp(16px, 4vw, 20px);
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed !important;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100vw;
+            height: var(--nav-height);
+            background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9));
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 clamp(16px, 4vw, 20px);
+            z-index: 9999;
+            transition: all 0.3s ease;
+        }
+
+        .nav-inner {
+            width: 100%;
+            max-width: var(--max-width);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: clamp(8px, 2vw, 12px);
+            font-weight: 700;
+        }
+
+        .logo {
+            width: clamp(40px, 8vw, 50px);
+            height: clamp(40px, 8vw, 50px);
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--warm-green), var(--soft-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: clamp(18px, 4vw, 24px);
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-name {
+            font-size: clamp(12px, 3vw, 16px);
+            color: var(--warm-green);
+            line-height: 1.2;
+        }
+
+        .brand-subtitle {
+            font-size: clamp(10px, 2vw, 12px);
+            color: var(--muted);
+            font-weight: 400;
+        }
+
+        .nav-menu {
+            position: relative;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: clamp(12px, 3vw, 24px);
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--warm-green);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            font-size: clamp(12px, 2.5vw, 16px);
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+        }
+
+        nav a:hover {
+            background: rgba(255, 140, 0, 0.1);
+            color: var(--golden-orange);
+        }
+
+        nav a.active {
+            background: var(--golden-orange);
+            color: white;
+        }
+
+        .menu-btn {
+            display: none;
+            border: none;
+            background: none;
+            font-size: clamp(20px, 5vw, 24px);
+            cursor: pointer;
+            color: var(--warm-green);
+            min-height: 44px;
+            min-width: 44px;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-btn:hover {
+            background: rgba(255, 140, 0, 0.1);
+        }
+
+        .menu-btn:focus {
+            outline: 2px solid var(--golden-orange);
+            outline-offset: 2px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            height: auto;
+            margin-top: var(--nav-height);
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.2)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect width="1200" height="800" fill="%232E8B57"/><polygon points="0,800 400,600 800,650 1200,500 1200,800" fill="%234682B4" opacity="0.8"/><polygon points="0,800 300,700 600,720 1200,600 1200,800" fill="%23FF8C00" opacity="0.6"/></svg>') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            position: relative;
+            padding: clamp(20px, 5vw, 40px);
+        }
+
+        .hero-content {
+            max-width: min(800px, 90vw);
+            padding: clamp(20px, 5vw, 40px);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255, 140, 0, 0.2);
+            padding: clamp(6px, 2vw, 8px) clamp(12px, 3vw, 16px);
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: clamp(15px, 4vw, 20px);
+            backdrop-filter: blur(5px);
+            font-size: clamp(12px, 2.5vw, 16px);
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            margin: 0 0 clamp(15px, 4vw, 20px) 0;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            margin: clamp(15px, 4vw, 20px) 0 clamp(20px, 5vw, 30px) 0;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: clamp(12px, 3vw, 16px);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: clamp(10px, 2.5vw, 12px) clamp(20px, 4vw, 24px);
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: clamp(14px, 3vw, 16px);
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--warm-green);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #236B4A;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--warm-green);
+        }
+
+        .btn-warm {
+            background: var(--golden-orange);
+            color: white;
+        }
+
+        .btn-warm:hover {
+            background: #E67C00;
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        section {
+            padding: clamp(40px, 8vw, 80px) 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            font-weight: 700;
+            color: var(--warm-green);
+            margin-bottom: clamp(30px, 6vw, 50px);
+            position: relative;
+            line-height: 1.2;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: clamp(40px, 8vw, 60px);
+            height: 4px;
+            background: var(--golden-orange);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        #about {
+            background: linear-gradient(135deg, #f8fafc, #ffffff);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: clamp(20px, 5vw, 40px);
+            align-items: start;
+        }
+
+        .about-content {
+            background: white;
+            padding: clamp(20px, 5vw, 40px);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: clamp(20px, 4vw, 30px);
+            margin-top: clamp(20px, 4vw, 30px);
+        }
+
+        .feature {
+            padding: clamp(15px, 4vw, 20px);
+            background: #f8fafc;
+            border-radius: 12px;
+            border-left: 4px solid var(--golden-orange);
+        }
+
+        .feature h4 {
+            color: var(--warm-green);
+            margin: 0 0 10px 0;
+            font-size: clamp(16px, 3vw, 18px);
+        }
+
+        .feature p {
+            font-size: clamp(14px, 2.5vw, 16px);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .mission-card {
+            background: linear-gradient(135deg, var(--warm-green), var(--soft-blue));
+            color: white;
+            padding: clamp(20px, 5vw, 30px);
+            border-radius: 20px;
+            height: fit-content;
+        }
+
+        .mission-card h3 {
+            color: white;
+            margin-top: 0;
+            font-size: clamp(18px, 4vw, 24px);
+        }
+
+        .news-list {
+            list-style: none;
+            padding: 0;
+            margin: clamp(15px, 4vw, 20px) 0;
+        }
+
+        .news-list li {
+            padding: clamp(8px, 2vw, 10px) 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .news-list a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-size: clamp(13px, 2.5vw, 15px);
+            line-height: 1.4;
+        }
+
+        .news-list a:hover {
+            color: white;
+        }
+
+        /* Gallery Section */
+        #gallery {
+            background: linear-gradient(135deg, #f8fafc, #ffffff);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: clamp(20px, 4vw, 30px);
+            margin-top: clamp(30px, 6vw, 40px);
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: clamp(150px, 30vw, 200px);
+            object-fit: cover;
+        }
+
+        .gallery-item-content {
+            padding: clamp(15px, 4vw, 20px);
+        }
+
+        .gallery-item-title {
+            font-size: clamp(16px, 3vw, 1.2rem);
+            font-weight: 600;
+            color: var(--warm-green);
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .gallery-item-description {
+            color: var(--muted);
+            font-size: clamp(13px, 2.5vw, 0.9rem);
+            line-height: 1.5;
+        }
+
+        /* Video Section */
+        #videos {
+            background: linear-gradient(135deg, #f8fafc, #ffffff);
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
+            gap: clamp(20px, 4vw, 30px);
+            margin-top: clamp(30px, 6vw, 40px);
+        }
+
+        .video-item {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .video-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .video-embed {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16/9;
+            overflow: hidden;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .video-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            background: linear-gradient(135deg, rgba(255,0,0,0.8), rgba(255,140,0,0.6));
+        }
+
+        .video-placeholder::before {
+            content: '▶';
+            font-size: 64px;
+            color: white;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .video-placeholder .video-title-preview {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+        }
+
+        .video-placeholder .video-status {
+            font-size: 14px;
+            opacity: 0.9;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .video-embed iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .video-content {
+            padding: clamp(15px, 4vw, 20px);
+        }
+
+        .video-title {
+            font-size: clamp(16px, 3vw, 1.2rem);
+            font-weight: 600;
+            color: var(--warm-green);
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .video-description {
+            color: var(--muted);
+            font-size: clamp(13px, 2.5vw, 0.9rem);
+            line-height: 1.5;
+        }
+
+        .video-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #f0f0f0;
+            font-size: clamp(11px, 2vw, 0.8rem);
+            color: var(--muted);
+        }
+
+        .video-category {
+            background: linear-gradient(45deg, var(--golden-orange), #FF6B35);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: clamp(10px, 2vw, 0.75rem);
+            font-weight: 500;
+        }
+
+        .view-channel-btn {
+            display: block;
+            margin: clamp(30px, 6vw, 40px) auto 0;
+            padding: clamp(12px, 3vw, 15px) clamp(24px, 5vw, 30px);
+            background: linear-gradient(45deg, #FF0000, #CC0000);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: center;
+            max-width: 250px;
+            font-size: clamp(14px, 3vw, 16px);
+        }
+
+        .view-channel-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
+        }
+
+        .view-channel-btn::before {
+            content: "▶ ";
+            margin-right: 8px;
+        }
+
+        /* Programs Section */
+        #programs {
+            background: #f8fafc;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: clamp(20px, 5vw, 40px);
+            margin-top: clamp(30px, 6vw, 40px);
+        }
+
+        .program-card {
+            background: white;
+            padding: clamp(20px, 5vw, 30px);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .program-card h4 {
+            color: var(--warm-green);
+            margin-top: 0;
+            font-size: clamp(18px, 4vw, 20px);
+            line-height: 1.3;
+        }
+
+        .program-card p {
+            font-size: clamp(14px, 2.5vw, 16px);
+            line-height: 1.5;
+        }
+
+        .program-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .program-card li {
+            padding: 5px 0;
+            position: relative;
+            padding-left: 20px;
+            font-size: clamp(14px, 2.5vw, 16px);
+            line-height: 1.5;
+        }
+
+        .program-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--golden-orange);
+            font-weight: bold;
+        }
+
+        /* Forms */
+        .form-section {
+            background: white;
+            padding: clamp(20px, 5vw, 40px);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-top: clamp(30px, 6vw, 40px);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: clamp(20px, 5vw, 40px);
+        }
+
+        .form-group {
+            margin-bottom: clamp(15px, 4vw, 20px);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--warm-green);
+            font-weight: 500;
+            font-size: clamp(14px, 2.5vw, 16px);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: clamp(10px, 2.5vw, 12px);
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+            font-size: clamp(14px, 2.5vw, 16px);
+            min-height: 44px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--golden-orange);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--warm-green), var(--soft-blue));
+            color: white;
+            padding: clamp(40px, 8vw, 60px) 0 clamp(15px, 3vw, 20px);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+            gap: clamp(20px, 5vw, 40px);
+            margin-bottom: clamp(30px, 6vw, 40px);
+        }
+
+        .footer-section h3 {
+            color: var(--golden-orange);
+            margin-bottom: clamp(15px, 4vw, 20px);
+            font-size: clamp(16px, 3vw, 18px);
+        }
+
+        .footer-section p {
+            margin: clamp(6px, 1.5vw, 8px) 0;
+            font-size: clamp(13px, 2.5vw, 15px);
+            line-height: 1.5;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: clamp(13px, 2.5vw, 15px);
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: clamp(15px, 4vw, 20px);
+            text-align: center;
+            opacity: 0.8;
+        }
+
+        .footer-bottom p {
+            font-size: clamp(12px, 2vw, 14px);
+            margin: 5px 0;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        /* Status Messages */
+        .status-message {
+            padding: clamp(8px, 2vw, 10px);
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+            font-size: clamp(13px, 2.5vw, 15px);
+        }
+
+        .status-message.show {
+            display: block;
+        }
+
+        .status-message.success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .status-message.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        /* Enhanced Responsive Design */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 12px;
+            }
+            
+            .nav {
+                padding: 0 12px;
+            }
+            
+            .brand-name {
+                display: none;
+            }
+            
+            .brand-subtitle {
+                display: none;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+
+        @media (min-width: 481px) and (max-width: 768px) {
+            .about-features {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .programs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .about-grid {
+                grid-template-columns: 2fr 1fr;
+            }
+            
+            .about-features {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .programs-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .form-grid {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .video-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+        }
+
+        /* Mobile Navigation Improvements */
+        @media (max-width: 768px) {
+            .nav-inner {
+                position: relative;
+            }
+
+            .menu-btn {
+                display: block;
+                z-index: 10001;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: var(--nav-height);
+                left: -100vw;
+                right: 0;
+                width: 100vw;
+                height: calc(100vh - var(--nav-height));
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(20px);
+                transition: left 0.3s ease-in-out;
+                overflow-y: auto;
+                z-index: 10000;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            nav ul {
+                position: static;
+                background: transparent;
+                flex-direction: column;
+                padding: 40px 20px;
+                box-shadow: none;
+                display: flex;
+                gap: 0;
+                height: 100%;
+                width: 100%;
+            }
+            
+            nav li {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            
+            nav a {
+                width: 100%;
+                justify-content: center;
+                padding: 16px 20px;
+                border-radius: 12px;
+                font-size: 18px;
+                font-weight: 600;
+            }
+
+            /* Overlay to close menu when clicking outside */
+            .nav-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                background: rgba(0, 0, 0, 0.5);
+                display: none;
+                z-index: 9999;
+            }
+
+            .nav-overlay.active {
+                display: block;
+            }
+        }
+
+        /* High DPI Displays */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2dppx) {
+            .hero {
+                background-size: cover;
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Mobile Navigation Overlay -->
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <!-- Navigation -->
+    <header class="nav">
+        <div class="nav-inner">
+            <div class="brand">
+                <div class="logo">M</div>
+                <div class="brand-text">
+                    <div class="brand-name">Manaar Primary & Junior Secondary</div>
+                    <div class="brand-subtitle">Sponsored by DirectAid</div>
+                </div>
+            </div>
+
+            <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation menu">
+                <span id="menuIcon">☰</span>
+            </button>
+
+            <div class="nav-menu" id="navMenu">
+                <nav>
+                    <ul id="navList">
+                        <li><a href="#home" class="nav-link active">Home</a></li>
+                        <li><a href="#about" class="nav-link">About</a></li>
+                        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                        <li><a href="#videos" class="nav-link">Videos</a></li>
+                        <li><a href="#programs" class="nav-link">Programs</a></li>
+                        <li><a href="#vacancies" class="nav-link">Vacancies</a></li>
+                        <li><a href="#admissions" class="nav-link">Admissions</a></li>
+                        <li><a href="#contact" class="nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">Excellence • Compassion • Faith</span>
+            <h1>Transforming Lives Through Education</h1>
+            <p>Manaar provides a safe learning home for orphaned children — Sponsored by DirectAid to deliver nutrition, healthcare, and quality education that prepares students for a brighter future.</p>
+            <div class="hero-buttons">
+                <a href="#about" class="btn btn-primary">Learn More</a>
+                <a href="#vacancies" class="btn btn-secondary">Current Vacancies</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Manaar</h2>
+            <div class="about-grid">
+                <div class="about-content">
+                    <div class="about-features">
+                        <div class="feature">
+                            <h4>Our Story</h4>
+                            <p>Founded to give vulnerable children a second chance, Manaar is sponsored by DirectAid to provide education, healthcare and psychosocial support for orphaned children. Our vision is to nurture tomorrow's leaders from today's most vulnerable.</p>
+                        </div>
+                        <div class="feature">
+                            <h4>Our Values</h4>
+                            <p>We believe in excellence, compassion, and faith. Every child deserves quality education, emotional support, and the opportunity to reach their full potential regardless of their circumstances.</p>
+                        </div>
+                        <div class="feature">
+                            <h4>Leadership</h4>
+                            <p>Our dedicated team of educators and support staff work tirelessly to create a nurturing environment where children can learn, grow, and thrive.</p>
+                        </div>
+                        <div class="feature">
+                            <h4>Impact</h4>
+                            <p>Since our establishment, we have successfully graduated hundreds of students who have gone on to excel in secondary education and beyond.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mission-card">
+                    <h3>Our Mission</h3>
+                    <p>Providing quality education, care, and hope to orphaned children through comprehensive support that addresses their academic, emotional, and physical needs.</p>
+                    
+                    <h4 style="margin-top: 30px; color: white;">Latest News</h4>
+                    <ul class="news-list">
+                        <li><a href="#">New field-Opening of our new field</a></li>
+                        <li><a href="#">New nutrition program launched with DirectAid</a></li>
+                        <li><a href="#">School receives new computer laboratory equipment</a></li>
+                        <li><a href="#">Annual sports day celebration planned for next month</a></li>
+                    </ul>
+                    
+                    <a href="#vacancies" class="btn btn-warm" style="margin-top: 20px;">View Vacancies</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="container">
+            <h2 class="section-title">Our Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="images/computer.jpeg" alt="Students in classroom" loading="lazy">
+                    <div class="gallery-item-content">
+                        <div class="gallery-item-title">Learning Environment</div>
+                        <div class="gallery-item-description">Our modern classrooms provide an engaging learning environment for all students</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/field.jpeg" alt="School playground" loading="lazy">
+                    <div class="gallery-item-content">
+                        <div class="gallery-item-title">Recreation Facilities</div>
+                        <div class="gallery-item-description">Safe and fun playground equipment for physical development and recreation</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/class.jpeg" alt="Students studying" loading="lazy">
+                    <div class="gallery-item-content">
+                        <div class="gallery-item-title">Focused Learning</div>
+                        <div class="gallery-item-description">Individual attention and support help each student reach their potential</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/activity.jpeg" alt="Group activities" loading="lazy">
+                    <div class="gallery-item-content">
+                        <div class="gallery-item-title">Community Building</div>
+                        <div class="gallery-item-description">Students participate in group activities that build friendship and teamwork</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/scienceLab.jpeg" alt="Science laboratory" loading="lazy">
+                    <div class="gallery-item-content">
+                        <div class="gallery-item-title">Science Laboratory</div>
+                        <div class="gallery-item-description">Well-equipped science lab for hands-on learning and experiments</div>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/schoolLibrary.jpeg" alt="Library" loading="lazy">
+                    <div class="gallery-item-content">
+                        <div class="gallery-item-title">School Library</div>
+                        <div class="gallery-item-description">Extensive collection of books and resources to support learning</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section id="videos">
+        <div class="container">
+            <h2 class="section-title">Our Videos</h2>
+            <p style="text-align: center; color: var(--muted); margin-bottom: 40px;">Watch our school activities, events, and student achievements from our YouTube channel</p>
+            
+            <div class="video-grid">
+                <div class="video-item">
+                    <div class="video-embed">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/zvUvHP17xPs?si=iHBH0OBitqqY0aUe" title="Welcome to Manaar School" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    <div class="video-content">
+                        <div class="video-title">Welcome to Manaar School</div>
+                        <div class="video-description">A small documentary showcasing our mission and vision for providing quality education to orphaned children.</div>
+                        <div class="video-meta">
+                            <span class="video-category">Welcome</span>
+                            <span>2 months ago</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-item">
+                    <div class="video-embed">
+                         <div class="video-embed">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/mBF_DjYDvKY?si=0vu9z-J5s_Zb4tEY" title="Welcome to Manaar School" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                    </div>
+                    <div class="video-content">
+                        <div class="video-title">Graduation Ceremony 2024</div>
+                        <div class="video-description">Celebrating our students' achievements as 12 students successfully advance to secondary school education.</div>
+                        <div class="video-meta">
+                            <span class="video-category">Events</span>
+                            <span>Recently filmed</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-item">
+                    <div class="video-embed">
+                        <div class="video-embed">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/mBF_DjYDvKY?si=sN7GXkt0HqHJgL02" title="Welcome to Manaar School" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                    </div>
+                    <div class="video-content">
+                        <div class="video-title">A Day in the Life at Manaar</div>
+                        <div class="video-description">Follow our students through a typical school day, from morning assembly to afternoon activities and meal times.</div>
+                        <div class="video-meta">
+                            <span class="video-category">School Life</span>
+                            <span>Coming Soon</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-item">
+                    <div class="video-embed">
+                        <div class="video-embed">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/o3fczJfo5p4?si=sd2QwR5iSpkGQ8r3"" title="Welcome to Manaar School" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                    </div>
+                    <div class="video-content">
+                        <div class="video-title">Opening of the our new Field</div>
+                        <div class="video-description">The opening of our high standard field by the Managing Director of directAid</div>
+                        <div class="video-meta">
+                            <span class="video-category">sports</span>
+                            <span>Recently recorded</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-item">
+                    <div class="video-embed">
+                        <div class="video-embed">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/o3fczJfo5p4?si=sd2QwR5iSpkGQ8r3" title="Welcome to Manaar School" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                    </div>
+                    <div class="video-content">
+                        <div class="video-title">Sports Day Highlights</div>
+                        <div class="video-description">Action-packed highlights from our annual sports day featuring various competitions and team spirit among our students.</div>
+                        <div class="video-meta">
+                            <span class="video-category">Sports</span>
+                            <span>Coming This Week</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-item">
+                    <div class="video-embed">
+                      <div class="video-embed">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/mBF_DjYDvKY?si=0vu9z-J5s_Zb4tEY" title="Welcome to Manaar School" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                    </div>
+                    <div class="video-content">
+                        <div class="video-title">Student Success Stories</div>
+                        <div class="video-description">Hear directly from our students about their experiences, dreams, and how Manaar has impacted their lives.</div>
+                        <div class="video-meta">
+                            <span class="video-category">Testimonials</span>
+                            <span>Monthly Series</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="https://www.youtube.com/channel/UCgDtrhUDK6r1yrc9TKGu4BA" target="_blank" class="view-channel-btn">
+                Visit Our YouTube Channel
+            </a>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs">
+        <div class="container">
+            <h2 class="section-title">Academic Programs</h2>
+            <div class="programs-grid">
+                <div class="program-card">
+                    <h4>Primary Education (Grades 1–6)</h4>
+                    <p>A balanced curriculum focused on literacy, numeracy, science, and social-emotional learning with individualized support for each child.</p>
+                    <ul>
+                        <li>Individualized learning plans</li>
+                        <li>Remedials</li>
+                        <li>Daily meals</li>
+                        <li>Character development programs</li>
+                        <li>Art and creative expressions</li>
+                        <li>Co-curricular activities</li>
+                    </ul>
+                </div>
+                <div class="program-card">
+                    <h4>Junior Secondary (Grades 7–9)</h4>
+                    <p>Preparation for senior secondary education with career guidance, ICT training, and comprehensive life skills development.</p>
+                    <ul>
+                        <li>STEM foundations</li>
+                        <li>Career counselling & mentorship</li>
+                        <li>Exam readiness and tracking</li>
+                        <li>Computer literacy programs</li>
+                        <li>Leadership development</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vacancies Section -->
+    <section id="vacancies">
+        <div class="container">
+            <h2 class="section-title">Current Vacancies</h2>
+            <p style="text-align: center; color: var(--muted); margin-bottom: 40px;">Join our dedicated team of educators and support staff making a difference in children's lives.</p>
+            
+            <div class="form-section">
+                <div class="form-grid">
+                    <div>
+                        <h3>Open Positions</h3>
+                        <div style="margin-bottom: 30px;">
+                            <h4>Available Roles:</h4>
+                            <ul>
+                                <li>Primary Teacher — Islamic Religious Education</li>
+                                <li>Junior Secondary Teachers — Maths, Science, English</li>
+                                <li>Social Worker</li>
+                                <li>Supervisor/Mushrif</li>
+                                <li>Librarian</li>
+                                <li>Driver</li>
+                            </ul>
+                        </div>
+
+                        <form id="jobApplicationForm">
+                            <h4>Apply Online</h4>
+                            <div class="form-group">
+                                <label for="applicantName">Full Name *</label>
+                                <input type="text" id="applicantName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="applicantEmail">Email Address *</label>
+                                <input type="email" id="applicantEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="applicantPhone">Phone Number</label>
+                                <input type="tel" id="applicantPhone">
+                            </div>
+                            <div class="form-group">
+                                <label for="position">Position Applying For *</label>
+                                <select id="position" required>
+                                    <option value="">Select a position</option>
+                                    <option>Primary Teacher</option>
+                                    <option>Junior Secondary Teacher - Math & Science</option>
+                                    <option>Junior Secondary Teacher - IRE</option>
+                                    <option>Junior Secondary Teacher - C/A</option>
+                                    <option>Junior Secondary Teacher - Agriculture</option>
+                                    <option>Junior Secondary Teacher - Pre-tech</option>
+                                    <option>Junior Secondary Teacher - English</option>
+                                    <option>Social Worker</option>
+                                    <option>Driver</option>
+                                    <option>Supervisor/Mushrif</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="experience">Years of Experience</label>
+                                <select id="experience">
+                                    <option value="">Select experience level</option>
+                                    <option>0-1 years</option>
+                                    <option>2-5 years</option>
+                                    <option>6-10 years</option>
+                                    <option>10+ years</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="coverLetter">Cover Letter</label>
+                                <textarea id="coverLetter" rows="4" placeholder="Tell us why you'd like to join our team..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Submit Application</button>
+                            <div id="jobApplicationStatus" class="status-message"></div>
+                        </form>
+                    </div>
+
+                    <div>
+                        <div style="background: #f8fafc; padding: 30px; border-radius: 16px;">
+                            <h4>Working at Manaar</h4>
+                            <p>Join a passionate team dedicated to transforming young lives through education and care.</p>
+                            
+                            <p><strong>Application Process:</strong></p>
+                            <ol>
+                                <li>Submit online application</li>
+                                <li>Initial screening</li>
+                                <li>Interview process</li>
+                                <li>Reference checks</li>
+                                <li>Job offer and orientation</li>
+                            </ol>
+                            
+                            <p><strong>Application Deadline:</strong> Rolling basis - we review applications monthly.</p>
+                            
+                            <div style="margin-top: 20px; padding: 15px; background: white; border-radius: 8px; border-left: 4px solid var(--golden-orange);">
+                                <p style="margin: 0;"><strong>Contact Office:</strong><br>
+                                📧 manaarkjd@gmail.com<br>
+                                📞 +254 745530835</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admissions Section -->
+    <section id="admissions">
+        <div class="container">
+            <h2 class="section-title">Admissions & Enrollment</h2>
+            <p style="text-align: center; color: var(--muted); margin-bottom: 40px;">We welcome orphaned children who need educational support and care.</p>
+            
+            <div class="form-section">
+                <div class="form-grid">
+                    <div>
+                        <h3>Eligibility & Process</h3>
+                        <div style="background: #f8fafc; padding: 20px; border-radius: 12px; margin-bottom: 30px;">
+                            <h4>Admission Requirements:</h4>
+                            <ul>
+                                <li>Priority given to orphaned children</li>
+                                <li>Birth certificate (required)</li>
+                                <li>Proof of orphan status (required)</li>
+                                <li>Previous school records (if available)</li>
+                                <li>Medical records and certificate</li>
+                                <li>Guardian/caregiver contact information</li>
+                            </ul>
+                        </div>
+
+                        <div style="background: #e8f4fd; padding: 20px; border-radius: 12px; margin-bottom: 30px;">
+                            <h4>Admission Process:</h4>
+                            <ol>
+                                <li><strong>Application Submission:</strong> Complete online form with required documents</li>
+                                <li><strong>Document Review:</strong> Our team reviews all submitted materials</li>
+                                <li><strong>Assessment:</strong> Academic and social assessment to determine appropriate grade level</li>
+                                <li><strong>Interview:</strong> Meet with child and guardian/caregiver</li>
+                                <li><strong>Enrollment:</strong> Welcome orientation and class placement</li>
+                            </ol>
+                        </div>
+
+                        <form id="admissionForm">
+                            <h4>Student Admission Application</h4>
+                            <div class="form-group">
+                                <label for="studentName">Child's Full Name *</label>
+                                <input type="text" id="studentName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="studentAge">Age *</label>
+                                <input type="number" id="studentAge" min="5" max="16" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="dateOfBirth">Date of Birth *</label>
+                                <input type="date" id="dateOfBirth" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="gradeApplying">Grade Applying For</label>
+                                <select id="gradeApplying">
+                                    <option value="">Select grade level</option>
+                                    <option>Grade 1</option>
+                                    <option>Grade 2</option>
+                                    <option>Grade 3</option>
+                                    <option>Grade 4</option>
+                                    <option>Grade 5</option>
+                                    <option>Grade 6</option>
+                                    <option>Grade 7</option>
+                                    <option>Grade 8</option>
+                                    <option>Grade 9</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="guardianName">Guardian/Caregiver Name *</label>
+                                <input type="text" id="guardianName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="guardianPhone">Guardian Contact Phone *</label>
+                                <input type="tel" id="guardianPhone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="guardianEmail">Guardian Email</label>
+                                <input type="email" id="guardianEmail">
+                            </div>
+                            <div class="form-group">
+                                <label for="previousSchool">Previous School (if any)</label>
+                                <input type="text" id="previousSchool" placeholder="Name of previous school">
+                            </div>
+                            <div class="form-group">
+                                <label for="specialNeeds">Special Educational Needs</label>
+                                <textarea id="specialNeeds" rows="3" placeholder="Please describe any special needs or accommodations required..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="additionalInfo">Additional Information</label>
+                                <textarea id="additionalInfo" rows="4" placeholder="Any additional information about the child that would help us provide better care and education..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-warm">Submit Application</button>
+                            <div id="admissionStatus" class="status-message"></div>
+                        </form>
+                    </div>
+
+                    <div>
+                        <div style="background: linear-gradient(135deg, var(--warm-green), var(--soft-blue)); color: white; padding: 30px; border-radius: 16px; margin-bottom: 20px;">
+                            <h4 style="color: white; margin-top: 0;">Support for New Students</h4>
+                            <p>We understand that joining a new school can be challenging. Our comprehensive support system includes:</p>
+                            <ul>
+                                <li>Buddy system with existing students</li>
+                                <li>Orientation program for new students</li>
+                                <li>Individual counseling support</li>
+                                <li>Academic catch-up programs</li>
+                                <li>Emotional and psychological support</li>
+                                <li>Regular progress monitoring</li>
+                            </ul>
+                        </div>
+
+                        <div style="background: #fff3e0; padding: 25px; border-radius: 16px; margin-bottom: 20px;">
+                            <h4 style="color: var(--golden-orange); margin-top: 0;">Scholarships & Financial Support</h4>
+                            <p>Thanks to our partnership with DirectAid, we offer:</p>
+                            <ul>
+                                <li>Full scholarships for eligible orphaned children</li>
+                                <li>Free school meals and nutrition programs</li>
+                                <li>Medical care and health monitoring</li>
+                                <li>School supplies and uniforms</li>
+                                <li>Transportation assistance where needed</li>
+                            </ul>
+                            <p><strong>Every child has a right to quality education.</strong></p>
+                        </div>
+
+                        <div style="background: #f0f9ff; padding: 25px; border-radius: 16px;">
+                            <h4 style="color: var(--soft-blue); margin-top: 0;">Academic Year Information</h4>
+                            <p><strong>School Calendar 2025:</strong></p>
+                            <ul>
+                                <li><strong>Term 1:</strong> January - April</li>
+                                <li><strong>Term 2:</strong> May - August</li>
+                                <li><strong>Term 3:</strong> September - December</li>
+                            </ul>
+                            <p><strong>Admission Periods:</strong> We accept applications throughout the year, with main intake periods at the beginning of each term.</p>
+                            
+                            <div style="margin-top: 20px; padding: 15px; background: white; border-radius: 8px;">
+                                <p style="margin: 0;"><strong>Mushrifin Office:</strong><br>
+                                📧 manaarkjd@gmail.com<br>
+                                📞 +254 745530835<br>
+                                🕒 Mon-Fri, 8:00 AM - 5:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact/Footer Section -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contact Information</h3>
+                    <p>📍 Namanga Road<br>Behind Umma University<br>Kajiado, Kenya</p>
+                    <p>📞 +254 745530835</p>
+                    <p>✉️ manaarkjd@gmail.com</p>
+                    <p>🌐 www.manaarschool.ac.ke</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="#about">About Us</a></p>
+                    <p><a href="#programs">Academic Programs</a></p>
+                    <p><a href="#admissions">Admissions</a></p>
+                    <p><a href="#vacancies">Career Opportunities</a></p>
+                    <p><a href="#gallery">Photo Gallery</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Academic Resources</h3>
+                    <p><a href="#">Student Portal</a></p>
+                    <p><a href="#">Academic Calendar</a></p>
+                    <p><a href="#">School Library</a></p>
+                    <p><a href="#">Curriculum Guide</a></p>
+                    <p><a href="#">Parent Resources</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <p><a href="#">📘 Facebook</a></p>
+                    <p><a href="#">📸 Instagram</a></p>
+                    <p><a href="#">🐦 Twitter</a></p>
+                    <p><a href="#">💼 LinkedIn</a></p>
+                    <p><a href="#">📺 YouTube</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Manaar Primary & Junior Secondary School. All rights reserved. | Excellence in Education Since 2010</p>
+                <p>Proudly sponsored by DirectAid | Transforming lives through education</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        const menuBtn = document.getElementById('menuBtn');
+        const navMenu = document.getElementById('navMenu');
+        const navOverlay = document.getElementById('navOverlay');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const menuIcon = document.getElementById('menuIcon');
+
+        // Toggle mobile menu
+        function toggleMenu() {
+            const isActive = navMenu.classList.contains('active');
